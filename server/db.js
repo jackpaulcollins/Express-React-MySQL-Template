@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 import { Sequelize } from 'sequelize';
 
-const sequelize = new Sequelize('notes_app', 'root', '', {
+const sequelize = new Sequelize('tripiq', 'root', 'root12335', {
   host: '127.0.0.1',
   dialect: 'mysql',
 });

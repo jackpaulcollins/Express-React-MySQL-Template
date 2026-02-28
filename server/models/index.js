@@ -20,14 +20,16 @@ fs
   .readdirSync(__dirname)
   .filter((file) => (
     file.indexOf('.') !== 0
-      && file !== basename
-      && file.slice(-3) === '.js'
-      && file.indexOf('.test.js') === -1
+    && file !== basename
+    && file.slice(-3) === '.js'
+    && file.indexOf('.test.js') === -1
   ))
   .forEach((file) => {
     // eslint-disable-next-line global-require
-    const model = require(path.join(__dirname, file))(sequelize, Sequelize.DataTypes);
-    db[model.name] = model;
+    const model = require(path.join(__dirname, file)).default;
+    if (model && model.name) {
+      db[model.name] = model;
+    }
   });
 
 Object.keys(db).forEach((modelName) => {
