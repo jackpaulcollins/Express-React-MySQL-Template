@@ -11,22 +11,29 @@ export const login = (req, res) => {
     if (!user) {
       return res.status(401).json({ error: 'Invalid credentials' });
     }
-    const token = jwt.sign({ userId: user.id }, process.env.JWT_SECRET, {
-      expiresIn: '30s',
+    const token = jwt.sign({ userId: user.user_id }, process.env.JWT_SECRET, {
+      expiresIn: '1h',
     });
     res.json({ user, token });
   })(req, res);
 };
 
 export const signup = async (req, res) => {
-  const { email, username, password } = req.body;
+  const {
+    email, first_name, last_name, password,
+  } = req.body;
 
-  if (!email || !username || !password) {
+  if (!email || !first_name || !last_name || !password) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
 
   try {
-    const user = new User({ email, username, password });
+    const user = new User({
+      email,
+      first_name,
+      last_name,
+      password_hash: password,
+    });
     await user.save();
     res.status(200).json({ user });
   } catch (err) {

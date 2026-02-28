@@ -2,15 +2,15 @@ import passport from 'passport';
 import LocalStrategy from 'passport-local';
 import User from './models/User.js';
 
-passport.use(new LocalStrategy(async (username, password, done) => {
+passport.use(new LocalStrategy({ usernameField: 'email' }, async (email, password, done) => {
   try {
-    const user = await User.findOne({ where: { username } });
+    const user = await User.findOne({ where: { email } });
     if (!user) {
-      return done(null, false, { message: 'Incorrect username or password' });
+      return done(null, false, { message: 'Incorrect email or password' });
     }
     const passwordIsValid = await user.checkPassword(password);
     if (!passwordIsValid) {
-      return done(null, false, { message: 'Incorrect username or password' });
+      return done(null, false, { message: 'Incorrect email or password' });
     }
     return done(null, user);
   } catch (error) {
@@ -19,7 +19,7 @@ passport.use(new LocalStrategy(async (username, password, done) => {
 }));
 
 passport.serializeUser((user, done) => {
-  done(null, user.id);
+  done(null, user.user_id);
 });
 
 passport.deserializeUser(async (id, done) => {

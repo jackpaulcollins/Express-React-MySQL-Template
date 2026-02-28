@@ -5,7 +5,6 @@ import session from 'express-session';
 import dotenv from 'dotenv';
 import './passport-config.js';
 import authRouter from './routes/authRoutes.js';
-import notesRouter from './routes/notesRoutes.js';
 
 dotenv.config();
 
@@ -25,7 +24,6 @@ app.use(session({
 app.use(passport.initialize());
 app.use(passport.session());
 app.use('/api/auth', authRouter);
-app.use('/api/notes/', notesRouter);
 
 app.listen(PORT, () => {
   // eslint-disable-next-line no-console
